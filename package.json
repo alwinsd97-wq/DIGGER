@@ -1,0 +1,24 @@
+{
+  "name": "digger",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local pixel-art landscape editor for profile banners.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.2",
+    "@fontsource/press-start-2p": "^6.0.1",
+    "@fontsource/silkscreen": "^6.0.0",
+    "@fontsource/vt323": "^6.0.2",
+    "lucide-static": "^1.97.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

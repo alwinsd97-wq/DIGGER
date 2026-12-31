@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f6f7f3" />
+    <meta
+      name="description"
+      content="Create a personal pixel-art landscape banner with six scenes, custom text and tiny characters. Draw, save and export locally."
+    />
+    <title>Digger — Pixel banner maker</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23243f35'/%3E%3Cpath fill='%23b7ee86' d='M3 25v-6h6v-6h6V7h5v6h4v6h5v6z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./app/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-row">
+        <div class="identity">
+          <svg
+            class="mark"
+            viewBox="0 0 40 38"
+            fill="none"
+            aria-hidden="true"
+            shape-rendering="crispEdges"
+          >
+            <path fill="#193e31" d="M3 0h34v3h3v32h-3v3H3v-3H0V3h3z" />
+            <path fill="#85caff" d="M3 3h34v28H3z" />
+            <path fill="#ffe576" d="M24 6h7v2h2v7h-2v2h-7v-2h-2V8h2z" />
+            <path fill="#28574a" d="M3 25h4v-5h4v-5h3v-5h6v5h4v5h6v5h7v10H3z" />
+            <path fill="#faffec" d="M11 20v-4h4v-4h4v4h3v5h-3v-2h-4v3h-4z" />
+            <path fill="#94cc56" d="M3 30h8v-4h7v2h6v-4h6v-4h7v15H3z" />
+            <path fill="#4e9e56" d="M3 35v-5h7v2h7v-3h8v-3h7v-3h5v12z" />
+          </svg>
+          <span class="brand">Digger</span><span class="tagline">Pixel banner maker</span>
+        </div>
+        <div class="actions">
+          <button id="library" class="plain" aria-label="My designs">
+            <i data-icon="folder"></i><span>My designs</span>
+          </button>
+          <button id="export" class="primary"><i data-icon="download"></i>Export PNG</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="toolbar">
+        <div class="file">
+          <button id="rename" aria-label="Rename design" title="Rename design">
+            <span id="name"></span><i data-icon="pencil"></i>
+          </button>
+          <input id="new-name" aria-label="Design name" maxlength="46" hidden />
+        </div>
+        <div class="controls">
+          <button class="icon" id="undo" aria-label="Undo" title="Undo (Ctrl+Z)">
+            <i data-icon="undo"></i>
+          </button>
+          <button class="icon" id="redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)">
+            <i data-icon="redo"></i>
+          </button>
+          <span class="divider"></span>
+          <button id="shuffle" class="secondary"><i data-icon="shuffle"></i>Shuffle</button>
+        </div>
+      </div>
+      <section class="artboard" aria-label="Banner preview">
+        <canvas
+          id="banner"
+          width="1500"
+          height="500"
+          tabindex="0"
+          aria-label="Preview. Drag the text or use arrow keys to reposition it."
+        ></canvas>
+        <button id="expand" aria-label="Expand preview" title="Expand preview">
+          <i data-icon="expand"></i>
+        </button>
+      </section>
+      <div class="under-art">
+        <button id="dimensions" title="Change canvas size">
+          <i data-icon="rectangle-horizontal"></i><span></span>
+        </button>
+        <span id="save-status"><i data-icon="check"></i>Saved on this device</span>
+      </div>
+      <section class="inspector" aria-label="Banner settings">
+        <div class="tabs" role="tablist" aria-label="Editor controls">
+          <button role="tab" id="tab-scene" aria-selected="true" aria-controls="scene">
+            <i data-icon="mountain"></i>Scene
+          </button>
+          <button role="tab" id="tab-person" aria-selected="false" aria-controls="person">
+            <i data-icon="user-round"></i>Character
+          </button>
+          <button role="tab" id="tab-words" aria-selected="false" aria-controls="words">
+            <i data-icon="type"></i>Text
+          </button>
+          <button role="tab" id="tab-size" aria-selected="false" aria-controls="size">
+            <i data-icon="rectangle-horizontal"></i>Size
+          </button>
+          <button
+            class="plain"
+            id="reset"
+            title="Restore starter design"
+            aria-label="Restore starter design"
+          >
+            <i data-icon="rotate-ccw"></i><span>Reset</span>
+          </button>
+        </div>
+        <div role="tabpanel" id="scene" aria-labelledby="tab-scene">
+          <div class="grid" id="landscapes"></div>
+          <div class="options">
+            <label class="toggle"
+              ><input type="checkbox" data-key="clouds" role="switch" /><span></span>Clouds</label
+            >
+            <label class="toggle"
+              ><input type="checkbox" data-key="stars" role="switch" /><span></span>Sky details</label
+            >
+            <div class="seed">
+              <label for="seed">Seed</label>
+              <div>
+                <i data-icon="hash"></i
+                ><input type="number" id="seed" min="1" max="99999" inputmode="numeric" /><button
+                  class="icon"
+                  aria-label="New seed"
+                  id="roll"
+                  title="New seed"
+                >
+                  <i data-icon="refresh-cw"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div role="tabpanel" id="person" aria-labelledby="tab-person" hidden>
+          <div class="grid" id="cast"></div>
+          <div class="options">
+            <label class="toggle"
+              ><input role="switch" type="checkbox" data-key="left" /><span></span>Place on left</label
+            >
+            <label class="slider"
+              >Scale<input
+                aria-label="Character scale"
+                type="range"
+                data-key="scale"
+                min="70"
+                max="160"
+                step="10" /><output></output
+            ></label>
+          </div>
+        </div>
+        <div role="tabpanel" id="words" aria-labelledby="tab-words" hidden>
+          <div class="fields">
+            <label
+              >Heading<input data-key="title" type="text" maxlength="42" placeholder="Enter heading"
+            /></label>
+            <label
+              >Subtitle<input
+                data-key="subtitle"
+                type="text"
+                maxlength="77"
+                placeholder="Optional subtitle"
+            /></label>
+            <label>Typeface<select data-key="font"></select></label>
+            <label>Color<input type="color" data-key="color" /></label>
+          </div>
+          <div class="options">
+            <label class="toggle"
+              ><input type="checkbox" role="switch" data-key="showText" /><span></span>Show text</label
+            >
+            <label class="toggle"
+              ><input type="checkbox" role="switch" data-key="shadow" /><span></span>Outline</label
+            >
+            <button class="plain" id="center"><i data-icon="move"></i>Center text</button>
+            <label class="slider"
+              >Size<input
+                aria-label="Text size"
+                type="range"
+                data-key="size"
+                min="50"
+                max="170" /><output></output
+            ></label>
+          </div>
+          <p>
+            Drag the lettering in the preview to position it, or focus the canvas and use the arrow keys.
+          </p>
+        </div>
+        <div role="tabpanel" id="size" aria-labelledby="tab-size" hidden>
+          <div class="grid" id="formats"></div>
+          <p>The PNG uses the selected dimensions. Your design will fit the new canvas automatically.</p>
+        </div>
+      </section>
+      <footer>
+        <span>Made with pixels <span class="heart">♥</span></span
+        ><button class="plain" id="help"><i data-icon="book-open"></i>Quick guide</button>
+      </footer>
+    </main>
+    <dialog id="lightbox">
+      <button aria-label="Close preview" class="icon" data-close><i data-icon="x"></i></button
+      ><canvas aria-label="Expanded banner"></canvas>
+    </dialog>
+    <dialog id="shelf" aria-labelledby="shelf-label">
+      <div class="modal-heading">
+        <h2 id="shelf-label">My designs</h2>
+        <button aria-label="Close designs" class="icon" data-close><i data-icon="x"></i></button>
+      </div>
+      <p>
+        Save a snapshot to revisit later in this browser. Opening one replaces your current design. You
+        can undo this.
+      </p>
+      <button id="snapshot" class="primary"><i data-icon="plus"></i>Save current design</button>
+      <div id="collection"></div>
+    </dialog>
+    <dialog id="guide" aria-labelledby="guide-label">
+      <div class="modal-heading">
+        <h2 id="guide-label">Quick guide</h2>
+        <button aria-label="Close guide" class="icon" data-close><i data-icon="x"></i></button>
+      </div>
+      <p>
+        <b>Scene</b> sets the landscape. Change the seed for a variation or shuffle for a fresh scene and
+        traveler.
+      </p>
+      <p>
+        <b>Text</b> lets you set your own message and style. Drag the words to move them. Select the
+        preview and use arrow keys for small adjustments.
+      </p>
+      <p>
+        <b>My designs</b> keeps up to 16 snapshots in this browser. Clearing site data removes them.
+        Export a PNG to keep an image on your device.
+      </p>
+      <p><b>Undo</b> with Ctrl or ⌘ + Z. Hold Shift as well to redo. Use Escape to close a dialog.</p>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./app/main.ts"></script>
+  </body>
+</html>
